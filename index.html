@@ -1171,7 +1171,6 @@
     </div>
   </aside>
 
-  <api-shim></api-shim>
   <script>
     const UNITS_DATA = [
       {
@@ -2236,23 +2235,22 @@
             </div>
 
             <div class="unit-card-footer">
-              <a
-                class="btn-primary"
-                href="unit` + unit.id + `.html"
-                onclick="return openUnitWorkspace(event, ` + unit.id + `)"
-              >
-                Start Practice / View Materials
-              </a>
-              <button
-                type="button"
-                class="btn-subtle"
-                aria-pressed="` + (isStudied ? 'true' : 'false') + `"
-                onclick="toggleUnitStudied(` + unit.id + `)"
-              >
-                ` + (isStudied ? `Studied` : `Mark Studied`) + `
-              </button>
+                <a
+                    class="btn-primary"
+                    href="unit` + unit.id + `.html"
+                >
+                    Start Practice / View Materials
+                </a>
+                <button
+                    type="button"
+                    class="btn-subtle"
+                    aria-pressed="` + (isStudied ? 'true' : 'false') + `"
+                    onclick="toggleUnitStudied(` + unit.id + `)"
+                >
+                    ` + (isStudied ? `Studied` : `Mark Studied`) + `
+                </button>
             </div>
-          </article>
+        </article>
         `;
       }).join(``);
 
