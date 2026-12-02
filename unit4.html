@@ -9,8 +9,18 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     
+    <script>
+        (function() {
+            var savedTheme = 'light';
+            try {
+                savedTheme = localStorage.getItem('btec_theme') || 'light';
+            } catch (e) {}
+            document.documentElement.setAttribute('data-theme', savedTheme);
+        })();
+    </script>
     <style>
         :root {
+            color-scheme: dark;
             --bg-main: #0b1114;
             --panel-bg: linear-gradient(180deg, #162226 0%, #111a1e 100%);
             --primary: #38bdf8;
@@ -22,8 +32,43 @@
             --on-surface-variant: #94a3b8;
             --border-hairline: 1px solid rgba(255, 255, 255, 0.08);
             --border-cyan: 1px solid rgba(56, 189, 248, 0.3);
+            --card-item-bg: rgba(255, 255, 255, 0.03);
+            --pool-bg: rgba(0, 0, 0, 0.25);
+            --input-bg: rgba(0, 0, 0, 0.45);
+            --code-bg: rgba(0, 0, 0, 0.5);
+            --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            --bucket-border: var(--bucket-border);
+            --btn-subtle-bg: rgba(255, 255, 255, 0.05);
+            --success-text: #6ee7b7;
+            --error-text: #fca5a5;
+            --warning-text: #fde047;
             --radius-md: 12px;
             --radius-lg: 16px;
+        }
+
+        :root[data-theme="light"] {
+            color-scheme: light;
+            --bg-main: #f1f7f8;
+            --panel-bg: #ffffff;
+            --primary: #0f7c8a;
+            --primary-glow: rgba(15, 124, 138, 0.12);
+            --tertiary: #2e7d4f;
+            --warning: #b86e00;
+            --danger: #b3261e;
+            --on-surface: #1b2b33;
+            --on-surface-variant: #46585f;
+            --border-hairline: 1px solid #d5e3e5;
+            --border-cyan: 1px solid #0f7c8a;
+            --card-item-bg: #f8fbfc;
+            --pool-bg: #f1f7f8;
+            --input-bg: #ffffff;
+            --code-bg: #e8f2f4;
+            --card-shadow: 0 2px 12px rgba(27, 43, 51, 0.06);
+            --bucket-border: 2px dashed #7b9198;
+            --btn-subtle-bg: #f1f7f8;
+            --success-text: #1d5e3a;
+            --error-text: #b3261e;
+            --warning-text: #925600;
         }
 
         * { box-sizing: border-box; }
@@ -80,7 +125,7 @@
             display: inline-flex;
             align-items: center;
             gap: 0.5rem;
-            background: rgba(255, 255, 255, 0.05);
+            background: var(--btn-subtle-bg);
             color: var(--on-surface);
             border: var(--border-hairline);
             text-decoration: none;
@@ -136,7 +181,7 @@
             border-radius: var(--radius-lg);
             padding: 2rem;
             margin-bottom: 2.5rem;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            box-shadow: var(--card-shadow);
         }
 
         .task-tag {
@@ -192,7 +237,7 @@
 
         /* Interactive Buttons */
         .match-btn {
-            background: rgba(255, 255, 255, 0.03);
+            background: var(--card-item-bg);
             border: var(--border-hairline);
             color: var(--on-surface);
             padding: 1rem 1.25rem;
@@ -215,15 +260,15 @@
         .match-btn.selected {
             border-color: var(--primary);
             background: rgba(56, 189, 248, 0.25);
-            color: #ffffff;
-            box-shadow: 0 0 15px rgba(56, 189, 248, 0.3);
+            color: var(--on-surface);
+            box-shadow: 0 0 15px var(--primary-glow);
             font-weight: 600;
         }
 
         .match-btn.matched-correct {
             border-color: var(--tertiary);
             background: rgba(52, 211, 153, 0.15);
-            color: #6ee7b7;
+            color: var(--success-text);
             cursor: default;
         }
 
@@ -235,7 +280,7 @@
 
         /* --- TASK 3 CLASSIFICATION STYLES --- */
         .pool-box {
-            background: rgba(0, 0, 0, 0.25);
+            background: var(--pool-bg);
             border: var(--border-hairline);
             border-radius: var(--radius-md);
             padding: 1.25rem;
@@ -259,7 +304,7 @@
 
         .chip-btn {
             font-family: 'Fira Code', monospace;
-            background: rgba(255, 255, 255, 0.05);
+            background: var(--btn-subtle-bg);
             border: var(--border-hairline);
             color: var(--primary);
             padding: 0.6rem 1rem;
@@ -278,8 +323,8 @@
         .chip-btn.selected {
             border-color: var(--primary);
             background: rgba(56, 189, 248, 0.3);
-            color: #ffffff;
-            box-shadow: 0 0 12px rgba(56, 189, 248, 0.4);
+            color: var(--on-surface);
+            box-shadow: 0 0 12px var(--primary-glow);
         }
 
         .buckets-grid {
@@ -293,8 +338,8 @@
         }
 
         .bucket-col {
-            background: rgba(255, 255, 255, 0.02);
-            border: 2px dashed rgba(255, 255, 255, 0.15);
+            background: var(--card-item-bg);
+            border: var(--bucket-border);
             border-radius: var(--radius-md);
             padding: 1.25rem;
             min-height: 200px;
@@ -340,19 +385,28 @@
         .placed-chip.var-item {
             background: rgba(52, 211, 153, 0.15);
             border: 1px solid rgba(52, 211, 153, 0.4);
-            color: #6ee7b7;
+            color: var(--success-text);
         }
 
         .placed-chip.const-item {
             background: rgba(251, 191, 36, 0.15);
             border: 1px solid rgba(251, 191, 36, 0.4);
-            color: #fde047;
+            color: var(--warning-text);
         }
 
         @keyframes shake {
             0%, 100% { transform: translateX(0); }
             25% { transform: translateX(-6px); }
             75% { transform: translateX(6px); }
+        }
+
+
+        .progress-select {
+            padding: 0.45rem 0.75rem;
+            border-radius: 8px;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.85rem;
+            cursor: pointer;
         }
 
         /* Feedback Box */
@@ -370,13 +424,13 @@
         .feedback-box.success {
             background: rgba(52, 211, 153, 0.15);
             border: 1px solid rgba(52, 211, 153, 0.4);
-            color: #6ee7b7;
+            color: var(--success-text);
         }
 
         .feedback-box.error {
             background: rgba(248, 113, 113, 0.15);
             border: 1px solid rgba(248, 113, 113, 0.4);
-            color: #fca5a5;
+            color: var(--error-text);
         }
     </style>
 </head>
@@ -389,7 +443,10 @@
                 <span class="unit-badge">UNIT 04 · PROGRAMMING</span>
                 <h1 class="header-title">Unit 4: Interactive Practice Session</h1>
             </div>
-            <a href="index.html" class="back-btn">← Back to Hub</a>
+            <div style="display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap;">
+                <button type="button" id="theme-toggle-btn" class="back-btn" style="cursor: pointer;" onclick="toggleTheme()">🌙 Dark Mode</button>
+                <a href="index.html" class="back-btn">← Back to Hub</a>
+            </div>
         </div>
     </header>
 
@@ -698,9 +755,9 @@
             <div id="t5-legend" style="display: none; margin-top: 1.5rem; padding: 1rem; background: rgba(0,0,0,0.3); border-radius: var(--radius-md); font-size: 0.85rem;">
                 <strong>🎨 Control Flow Color Map:</strong>
                 <div style="display: flex; gap: 1.5rem; margin-top: 0.5rem; flex-wrap: wrap;">
-                    <span style="color: #6ee7b7;">🟢 Iteration (Looping)</span>
+                    <span style="color: var(--success-text);">🟢 Iteration (Looping)</span>
                     <span style="color: #38bdf8;">🟦 Sequence (Step-by-step)</span>
-                    <span style="color: #fde047;">🟨 Selection (Decision Branch)</span>
+                    <span style="color: var(--warning-text);">🟨 Selection (Decision Branch)</span>
                 </div>
             </div>
 
@@ -787,7 +844,7 @@
             <!-- C# Code Structure Box -->
             <div class="pool-box" style="margin-bottom: 1.5rem; border-left: 4px solid var(--tertiary); padding: 1.25rem;">
                 <span class="pool-title" style="color: var(--tertiary);">💻 Program Scope Architecture</span>
-                <pre style="margin: 0.75rem 0 0 0; background: rgba(0,0,0,0.5); padding: 1rem; border-radius: var(--radius-md); font-family: 'Fira Code', monospace; font-size: 0.85rem; color: var(--on-surface);"><code><span style="color: #6ee7b7;">// GLOBAL SCOPE (Accessible by any subroutine in the module)</span>
+                <pre style="margin: 0.75rem 0 0 0; background: rgba(0,0,0,0.5); padding: 1rem; border-radius: var(--radius-md); font-family: 'Fira Code', monospace; font-size: 0.85rem; color: var(--on-surface);"><code><span style="color: var(--success-text);">// GLOBAL SCOPE (Accessible by any subroutine in the module)</span>
 const double PI = 3.14159;
 string appVersion = "v2.4";
 
@@ -877,7 +934,7 @@ void Main() {
             <!-- Monolithic Spaghetti Code Container -->
             <div class="pool-box" style="margin-bottom: 1.5rem; border-left: 4px solid var(--danger); padding: 1.25rem;">
                 <span class="pool-title" style="color: var(--danger);">🍝 Messy Monolithic Code (Before Refactoring)</span>
-                <pre style="margin: 0.75rem 0 0 0; background: rgba(0,0,0,0.5); padding: 1rem; border-radius: var(--radius-md); font-family: 'Fira Code', monospace; font-size: 0.85rem; color: #fca5a5; overflow-x: auto;"><code>void ProcessRooms() {
+                <pre style="margin: 0.75rem 0 0 0; background: rgba(0,0,0,0.5); padding: 1rem; border-radius: var(--radius-md); font-family: 'Fira Code', monospace; font-size: 0.85rem; color: var(--error-text); overflow-x: auto;"><code>void ProcessRooms() {
     // Room 1
     double r1 = 3.5;
     double area1 = 3.14159 * r1 * r1;
@@ -948,7 +1005,7 @@ void Main() {
             <!-- Refactored Code Preview (Appears after completion) -->
             <div id="t8-code-preview" style="display: none; margin-top: 1.5rem; padding: 1.25rem; background: rgba(52, 211, 153, 0.1); border: 1px solid rgba(52, 211, 153, 0.3); border-radius: var(--radius-md);">
                 <span class="pool-title" style="color: var(--tertiary);">✨ Refactored Modular Code (Clean & Maintainable)</span>
-                <pre style="margin: 0.75rem 0 0 0; font-family: 'Fira Code', monospace; font-size: 0.85rem; color: #6ee7b7; overflow-x: auto;"><code>const double PI = 3.14159; <span style="color: var(--on-surface-variant);">// Global Constant</span>
+                <pre style="margin: 0.75rem 0 0 0; font-family: 'Fira Code', monospace; font-size: 0.85rem; color: var(--success-text); overflow-x: auto;"><code>const double PI = 3.14159; <span style="color: var(--on-surface-variant);">// Global Constant</span>
 
 void PrintCircleMetrics(string roomName, double radius) {
     double area = PI * radius * radius;
@@ -1260,6 +1317,36 @@ void ProcessRooms() {
 
     <!-- Interactive Logic Script -->
     <script>
+
+        function applyUnitTheme(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            const btn = document.getElementById('theme-toggle-btn');
+            if (btn) {
+                btn.textContent = theme === 'dark' ? '☀️ Light Mode' : '🌙 Dark Mode';
+            }
+        }
+
+        function toggleTheme() {
+            const current = document.documentElement.getAttribute('data-theme') || 'light';
+            const next = current === 'dark' ? 'light' : 'dark';
+            try {
+                localStorage.setItem('btec_theme', next);
+            } catch (e) {}
+            applyUnitTheme(next);
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            let savedTheme = 'light';
+            try { savedTheme = localStorage.getItem('btec_theme') || 'light'; } catch (e) {}
+            applyUnitTheme(savedTheme);
+        });
+
+        window.addEventListener('storage', (e) => {
+            if (e.key === 'btec_theme' && e.newValue) {
+                applyUnitTheme(e.newValue);
+            }
+        });
+
         let totalScore = 0;
 
         function updateScore(pts) {

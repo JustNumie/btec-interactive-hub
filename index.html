@@ -8,6 +8,15 @@
   <title>BTEC Level 3 IT — Student Learning Hub</title>
   <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Figtree:wght@300..900&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <script>
+    (function() {
+      var savedTheme = 'light';
+      try {
+        savedTheme = localStorage.getItem('btec_theme') || 'light';
+      } catch (e) {}
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    })();
+  </script>
   <style>
     :root {
       color-scheme: light;
@@ -94,6 +103,41 @@
       --dur-micro: 120ms;
       --dur-short: 220ms;
       --dur-long: 420ms;
+    }
+
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+
+      /* Page and surfaces (Vitals Dark) */
+      --background: #111a1e;
+      --surface-container-low: #0b1114;
+      --surface-container: #162226;
+      --surface-container-high: #1e2e33;
+
+      /* Text */
+      --on-surface: #f1f5f9;
+      --on-surface-variant: #94a3b8;
+
+      /* Rules */
+      --outline: #475569;
+      --outline-variant: rgba(255, 255, 255, 0.1);
+
+      /* Accents */
+      --primary: #38bdf8;
+      --on-primary: #0b1114;
+      --primary-hover: #7dd3fc;
+      --primary-container: rgba(56, 189, 248, 0.15);
+      --on-primary-container: #7dd3fc;
+      --secondary: #34d399;
+      --tertiary: #34d399;
+      --error: #f87171;
+      --on-error: #0b1114;
+
+      /* Style effects */
+      --card-lift: 0 4px 16px rgba(0, 0, 0, 0.35);
+      --drawer-shadow: -8px 0 32px rgba(0, 0, 0, 0.55);
+      --backdrop-scrim: rgba(0, 0, 0, 0.65);
     }
 
     /* Base reset */
@@ -969,6 +1013,10 @@
             </p>
           </div>
           <div class="header-actions">
+            <button type="button" id="theme-toggle-btn" class="btn-subtle" onclick="toggleTheme()" aria-label="Toggle color theme">
+              <i data-lucide="moon" id="theme-icon" aria-hidden="true"></i>
+              <span id="theme-label">Dark Mode</span>
+            </button>
             <button type="button" class="btn-secondary" onclick="exportProgressCsv()">
               <i data-lucide="download" aria-hidden="true"></i>
               Export Study Plan
@@ -2514,7 +2562,39 @@
       }
     });
 
+
+    function applyThemeUI(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      const label = document.getElementById('theme-label');
+      const icon = document.getElementById('theme-icon');
+      if (label) label.textContent = theme === 'dark' ? 'Light Mode' : 'Dark Mode';
+      if (icon) {
+        icon.setAttribute('data-lucide', theme === 'dark' ? 'sun' : 'moon');
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+          window.lucide.createIcons();
+        }
+      }
+    }
+
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute('data-theme') || 'light';
+      const next = current === 'dark' ? 'light' : 'dark';
+      try {
+        localStorage.setItem('btec_theme', next);
+      } catch (e) {}
+      applyThemeUI(next);
+    }
+
+    window.addEventListener('storage', function(e) {
+      if (e.key === 'btec_theme' && e.newValue) {
+        applyThemeUI(e.newValue);
+      }
+    });
+
     async function initApp() {
+      let initialTheme = 'light';
+      try { initialTheme = localStorage.getItem('btec_theme') || 'light'; } catch (e) {}
+      applyThemeUI(initialTheme);
       await loadSavedState();
       syncControlUI();
       renderUnits();
