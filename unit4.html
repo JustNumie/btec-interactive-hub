@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BTEC Unit 4: Programming — Interactive Practice Hub</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0f172a;
+            --accent: #2563eb;
+            --success: #16a34a;
+            --warning: #d97706;
+            --bg-alt: #f8fafc;
+            --card-border: #e2e8f0;
+            --text-dark: #1e293b;
+            --text-muted: #64748b;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f1f5f9;
+            color: var(--text-dark);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        header {
+            background: var(--primary);
+            color: white;
+            padding: 2rem 1.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+        }
+
+        .header-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .back-btn {
+            background: rgba(255,255,255,0.15);
+            color: white;
+            text-decoration: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .back-btn:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        main {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .task-card {
+            background: white;
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        .task-badge {
+            display: inline-block;
+            background: #e0e7ff;
+            color: #3730a3;
+            font-weight: 700;
+            font-size: 0.8rem;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            text-transform: uppercase;
+            margin-bottom: 0.75rem;
+        }
+
+        h2 { margin-top: 0; color: var(--primary); }
+
+        .options-grid {
+            display: grid;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .option-btn {
+            background: var(--bg-alt);
+            border: 2px solid var(--card-border);
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: left;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.2s;
+            width: 100%;
+        }
+
+        .option-btn:hover { border-color: var(--accent); background: #eff6ff; }
+        .option-btn.correct { background: #dcfce7; border-color: var(--success); color: #14532d; font-weight: 600; }
+        .option-btn.incorrect { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+
+        pre code {
+            font-family: 'Fira Code', monospace;
+            background: #0f172a;
+            color: #f8fafc;
+            display: block;
+            padding: 1.25rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-size: 0.95rem;
+        }
+
+        .feedback {
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 8px;
+            display: none;
+            font-weight: 500;
+        }
+
+        .feedback.active { display: block; }
+        .feedback.success { background: #dcfce7; color: #14532d; }
+        .feedback.error { background: #fee2e2; color: #7f1d1d; }
+
+        .score-box {
+            position: sticky;
+            top: 1rem;
+            background: var(--primary);
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            z-index: 100;
+        }
+
+        .score-val { font-size: 1.5rem; font-weight: 700; color: #38bdf8; }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-container">
+        <div>
+            <h1 style="margin:0; font-size: 1.8rem;">Unit 4: Programming — Practice Session</h1>
+            <p style="margin:0.5rem 0 0 0; opacity: 0.8;">Interactive Tasks & Case Evaluation (60 Minutes)</p>
+        </div>
+        <!-- Link back to the main Hub -->
+        <a href="index.html" class="back-btn">← Back to Hub</a>
+    </div>
+</header>
+
+<main>
+
+    <div class="score-box">
+        <span>Session Progress & Score</span>
+        <span class="score-val" id="scoreDisplay">0 / 400 pts</span>
+    </div>
+
+    <!-- TASK 1: COMPUTATIONAL THINKING -->
+    <div class="task-card">
+        <span class="task-badge">Task 1 · Computational Thinking (15 Mins)</span>
+        <h2>Scenario: E-Commerce Checkout System</h2>
+        <p>A retail company is building an online store. Match the engineering action below to its corresponding <strong>Computational Thinking Pillar</strong>:</p>
+        
+        <p><em>"Filtering out customer payment history and background server logs to display ONLY the mandatory fields (Card Number, Expiry, CVV) on the final payment screen."</em></p>
+
+        <div class="options-grid" id="q1-options">
+            <button class="option-btn" onclick="checkQ1(this, false)">A) Decomposition</button>
+            <button class="option-btn" onclick="checkQ1(this, false)">B) Pattern Recognition</button>
+            <button class="option-btn" onclick="checkQ1(this, true)">C) Abstraction</button>
+            <button class="option-btn" onclick="checkQ1(this, false)">D) Pattern Generalisation</button>
+        </div>
+        <div id="q1-feedback" class="feedback"></div>
+    </div>
+
+    <!-- TASK 2: C++ SYNTAX & DEBUGGING -->
+    <div class="task-card">
+        <span class="task-badge">Task 2 · C++ Logic & Debugging (15 Mins)</span>
+        <h2>Identify the Logic & Memory Bug</h2>
+        <p>Examine the following C++ subroutine intended to calculate average student scores:</p>
+
+<pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+void calculateAverage() {
+    int scores[3] = {85, 90, 78};
+    int total = 0;
+    
+    // Loop through array
+    for (int i = 0; i &lt;= 3; i++) {
+        total += scores[i];
+    }
+    
+    double avg = total / 3;
+    cout &lt;&lt; "Average: " &lt;&lt; avg &lt;&lt; endl;
+}</code></pre>
+
+        <p><strong>Which critical bug is present in the loop construct above?</strong></p>
+
+        <div class="options-grid" id="q2-options">
+            <button class="option-btn" onclick="checkQ2(this, false)">A) The variable <code>total</code> is not initialized to a float.</button>
+            <button class="option-btn" onclick="checkQ2(this, true)">B) Out-of-bounds Array Indexing: <code>i &lt;= 3</code> attempts to access <code>scores[3]</code>, causing undefined behavior.</button>
+            <button class="option-btn" onclick="checkQ2(this, false)">C) Incorrect return type on procedure header.</button>
+            <button class="option-btn" onclick="checkQ2(this, false)">D) Syntax error: Missing semicolon on line 12.</button>
+        </div>
+        <div id="q2-feedback" class="feedback"></div>
+    </div>
+
+    <!-- TASK 3: DATA STRUCTURES (STACK vs QUEUE) -->
+    <div class="task-card">
+        <span class="task-badge">Task 3 · Data Structures Mechanics (15 Mins)</span>
+        <h2>Stack (LIFO) vs Queue (FIFO) Operations</h2>
+        <p>An application processes user actions in a text editor (e.g., Ctrl+Z Undo history). Which data structure architecture must be implemented to ensure the <strong>most recent action is reversed first</strong>?</p>
+
+        <div class="options-grid" id="q3-options">
+            <button class="option-btn" onclick="checkQ3(this, true)">A) Stack using LIFO (Last-In, First-Out) with Push/Pop operations at the top.</button>
+            <button class="option-btn" onclick="checkQ3(this, false)">B) Queue using FIFO (First-In, First-Out) with Enqueue/Dequeue operations.</button>
+            <button class="option-btn" onclick="checkQ3(this, false)">C) 2D Array with row-major traversal.</button>
+            <button class="option-btn" onclick="checkQ3(this, false)">D) Binary Lookup Tree.</button>
+        </div>
+        <div id="q3-feedback" class="feedback"></div>
+    </div>
+
+    <!-- TASK 4: BTEC MERIT / DISTINCTION CRITERIA EVALUATION -->
+    <div class="task-card">
+        <span class="task-badge">Task 4 · BTEC Distinction Scenario Analysis (15 Mins)</span>
+        <h2>Software Quality Justification (A.D1 Standard)</h2>
+        <p>A medical system processes real-time heart rate data. If a user inputs an invalid text value (e.g. "N/A") into a numeric field, the system must <strong>catch the exception without crashing</strong> and log the error.</p>
+        <p><strong>Which primary software quality attribute is being evaluated and prioritized here?</strong></p>
+
+        <div class="options-grid" id="q4-options">
+            <button class="option-btn" onclick="checkQ4(this, false)">A) Maintainability — because the code is structured cleanly.</button>
+            <button class="option-btn" onclick="checkQ4(this, true)">B) Robustness — because the system handles extreme or invalid inputs gracefully to prevent fatal failures.</button>
+            <button class="option-btn" onclick="checkQ4(this, false)">C) Efficiency — because CPU clock cycles are minimized.</button>
+            <button class="option-btn" onclick="checkQ4(this, false)">D) Portability — because it runs across Windows and Linux.</button>
+        </div>
+        <div id="q4-feedback" class="feedback"></div>
+    </div>
+
+</main>
+
+<script>
+    let score = 0;
+    let answered = { q1: false, q2: false, q3: false, q4: false };
+
+    function addScore(pts) {
+        score += pts;
+        document.getElementById('scoreDisplay').innerText = score + ' / 400 pts';
+    }
+
+    function checkQ1(btn, isCorrect) {
+        if (answered.q1) return;
+        answered.q1 = true;
+        const fb = document.getElementById('q1-feedback');
+        if (isCorrect) {
+            btn.classList.add('correct');
+            fb.className = 'feedback active success';
+            fb.innerText = 'Correct! (+100 pts) Abstraction hides unnecessary background data and focuses strictly on mandatory payment inputs.';
+            addScore(100);
+        } else {
+            btn.classList.add('incorrect');
+            fb.className = 'feedback active error';
+            fb.innerText = 'Incorrect. Abstraction is the process of filtering out irrelevant details.';
+        }
+    }
+
+    function checkQ2(btn, isCorrect) {
+        if (answered.q2) return;
+        answered.q2 = true;
+        const fb = document.getElementById('q2-feedback');
+        if (isCorrect) {
+            btn.classList.add('correct');
+            fb.className = 'feedback active success';
+            fb.innerText = 'Correct! (+100 pts) Array indices for size 3 are 0, 1, and 2. Checking i <= 3 tries to access scores[3], which is out of bounds.';
+            addScore(100);
+        } else {
+            btn.classList.add('incorrect');
+            fb.className = 'feedback active error';
+            fb.innerText = 'Incorrect. Look closely at the loop condition i <= 3 versus array bounds.';
+        }
+    }
+
+    function checkQ3(btn, isCorrect) {
+        if (answered.q3) return;
+        answered.q3 = true;
+        const fb = document.getElementById('q3-feedback');
+        if (isCorrect) {
+            btn.classList.add('correct');
+            fb.className = 'feedback active success';
+            fb.innerText = 'Correct! (+100 pts) Undo features rely on a Stack (LIFO) because the last performed action is the first one reverted.';
+            addScore(100);
+        } else {
+            btn.classList.add('incorrect');
+            fb.className = 'feedback active error';
+            fb.innerText = 'Incorrect. Queues execute First-In First-Out, whereas Undo operations require Last-In First-Out.';
+        }
+    }
+
+    function checkQ4(btn, isCorrect) {
+        if (answered.q4) return;
+        answered.q4 = true;
+        const fb = document.getElementById('q4-feedback');
+        if (isCorrect) {
+            btn.classList.add('correct');
+            fb.className = 'feedback active success';
+            fb.innerText = 'Correct! (+100 pts) Distinction Standard: Robustness measures software resilience against invalid inputs and exceptions without crashing.';
+            addScore(100);
+        } else {
+            btn.classList.add('incorrect');
+            fb.className = 'feedback active error';
+            fb.innerText = 'Incorrect. Robustness directly addresses crash prevention and error handling under adverse inputs.';
+        }
+    }
+</script>
+
+</body>
+</html>
